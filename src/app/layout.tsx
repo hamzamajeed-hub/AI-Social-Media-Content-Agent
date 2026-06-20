@@ -1,29 +1,22 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
 export const metadata: Metadata = {
-  title: 'ContentAI — AI Social Media Content Agent',
+  title: 'Lumen — Content Engine',
   description:
-    'Generate stunning, platform-optimized social media content in seconds with Claude AI. Twitter, LinkedIn, Instagram, TikTok, Facebook, YouTube.',
-  keywords: ['AI content', 'social media', 'content generator', 'Claude AI', 'marketing'],
+    'An AI content engine that builds a living brand profile, plans a posting strategy, and drafts platform-optimized social content.',
+  keywords: ['AI content', 'social media', 'content engine', 'brand intelligence', 'Claude AI', 'marketing'],
   openGraph: {
-    title: 'ContentAI — AI Social Media Content Agent',
-    description: 'Generate platform-optimized social media content in seconds.',
+    title: 'Lumen — Content Engine',
+    description: 'Brand intelligence, strategy, and AI-assisted content in one workspace.',
     type: 'website',
   },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="bg-[#050508] text-white antialiased">{children}</body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   )
 }
