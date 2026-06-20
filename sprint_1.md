@@ -1,0 +1,2 @@
+## base prompt
+build the full app, just make the frontend which I can deploy to vercel. I want to build a project focusing entirely on the UI/UX and visual design using Claude's Artifacts feature. Please maximize everything we can do visually and interactively within this interface. Do not worry about a heavy backend, complex databases, or fancy server-side logic. Keep it strictly focused on what can be fully rendered, animated, and interacted with directly inside Claude's preview
