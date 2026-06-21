@@ -44,6 +44,7 @@ export default function WorkspaceScreen({
   return (
     <section
       data-screen-label="Content Workspace"
+      className="lm-workspace"
       style={{
         position: 'absolute',
         inset: 0,
@@ -54,6 +55,7 @@ export default function WorkspaceScreen({
     >
       {/* Library */}
       <div
+        className="lm-workspace-library"
         style={{
           width: 312,
           flex: 'none',
@@ -151,8 +153,8 @@ export default function WorkspaceScreen({
       </div>
 
       {/* Editor */}
-      <div style={{ flex: 1, height: '100%', overflowY: 'auto', background: '#fff', display: 'flex', flexDirection: 'column' }}>
-        <div style={{ maxWidth: 680, width: '100%', margin: '0 auto', padding: '40px 44px 80px' }}>
+      <div className="lm-workspace-editor" style={{ flex: 1, height: '100%', overflowY: 'auto', background: '#fff', display: 'flex', flexDirection: 'column' }}>
+        <div className="lm-workspace-editor-inner" style={{ maxWidth: 680, width: '100%', margin: '0 auto', padding: '40px 44px 80px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24 }}>
             <span
               style={{
@@ -288,6 +290,7 @@ export default function WorkspaceScreen({
 
       {/* Optimization */}
       <div
+        className="lm-workspace-optimize"
         style={{
           width: 348,
           flex: 'none',

@@ -70,3 +70,184 @@ textarea:focus {
     opacity: 0.45;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Responsive layout                                                   */
+/* The app is built with inline styles; these classes layer on        */
+/* responsive behavior via media queries without changing content.    */
+/* ------------------------------------------------------------------ */
+
+/* App shell: sidebar + main as a row on desktop, column on mobile */
+.lm-app {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #f6f5f3;
+}
+
+.lm-main {
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  min-width: 0;
+}
+
+/* Sidebar becomes a horizontal top bar on small screens */
+.lm-sidebar {
+  width: 248px;
+  flex: none;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fbfaf8;
+  border-right: 1px solid rgba(0, 0, 0, 0.07);
+  padding: 22px 16px;
+}
+
+@media (max-width: 768px) {
+  .lm-app {
+    flex-direction: column;
+    height: 100dvh;
+  }
+  /* On mobile the sidebar collapses to a compact top bar:
+     keep logo + primary nav, hide the secondary panels. */
+  .lm-sidebar {
+    width: 100%;
+    height: auto;
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 12px;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    overflow-x: auto;
+  }
+  .lm-sidebar .lm-sidebar-logo {
+    padding: 4px 6px;
+    margin-right: 4px;
+  }
+  .lm-sidebar-section,
+  .lm-sidebar-connected,
+  .lm-sidebar-user {
+    display: none !important;
+  }
+  .lm-sidebar-nav {
+    flex-direction: row !important;
+    flex: 1;
+    overflow-x: auto;
+  }
+  .lm-sidebar-nav button {
+    width: auto !important;
+    white-space: nowrap;
+    flex: none;
+  }
+  /* On phones, hide nav labels to save room; icons remain tappable */
+  .lm-nav-label {
+    display: none;
+  }
+}
+
+/* Generic: collapse a 2-column inline grid to 1 column on phones */
+@media (max-width: 640px) {
+  .lm-grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+  /* Reduce oversized page padding on phones */
+  .lm-pad-page {
+    padding: 32px 18px 64px !important;
+  }
+  .lm-h1-hero {
+    font-size: 28px !important;
+  }
+  .lm-card-pad {
+    padding: 20px !important;
+  }
+}
+
+/* Strategy screen: stack the engine column above the calendar on tablet/phone */
+@media (max-width: 900px) {
+  .lm-strategy-body {
+    flex-direction: column !important;
+    overflow-y: auto !important;
+  }
+  .lm-strategy-aside {
+    width: 100% !important;
+    height: auto !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    overflow: visible !important;
+  }
+  .lm-strategy-calendar {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  /* Calendar: fewer columns as width shrinks */
+  .lm-calendar-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  .lm-strategy-header {
+    flex-wrap: wrap;
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .lm-calendar-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .lm-strategy-header {
+    padding: 20px 18px 16px !important;
+  }
+  .lm-strategy-header h1 {
+    font-size: 22px !important;
+  }
+  .lm-strategy-aside {
+    padding: 22px 18px !important;
+  }
+  .lm-strategy-calendar {
+    padding: 20px 18px 32px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .lm-calendar-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Workspace: three columns -> stacked on tablet/phone */
+@media (max-width: 1024px) {
+  .lm-workspace {
+    flex-direction: column !important;
+    overflow-y: auto !important;
+  }
+  .lm-workspace-library,
+  .lm-workspace-optimize {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    border-right: none !important;
+    border-left: none !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  }
+  .lm-workspace-optimize {
+    border-bottom: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.07);
+  }
+  .lm-workspace-editor {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .lm-workspace-editor-inner {
+    padding: 28px 18px 56px !important;
+  }
+}

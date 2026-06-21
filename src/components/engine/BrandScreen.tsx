@@ -60,11 +60,11 @@ export default function BrandScreen({ visible, tone, onToneChange, onRegenerate 
         flexDirection: 'column',
       }}
     >
-      <div style={{ maxWidth: 880, margin: '0 auto', width: '100%', padding: '64px 40px 96px' }}>
+      <div className="lm-pad-page" style={{ maxWidth: 880, margin: '0 auto', width: '100%', padding: '64px 40px 96px' }}>
         <div style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: '.08em', color: tk.aiBlue, marginBottom: 14 }}>
           BRAND INTELLIGENCE
         </div>
-        <h1 style={{ fontSize: 38, fontWeight: 600, letterSpacing: '-.025em', lineHeight: 1.08, marginBottom: 12 }}>
+        <h1 className="lm-h1-hero" style={{ fontSize: 38, fontWeight: 600, letterSpacing: '-.025em', lineHeight: 1.08, marginBottom: 12 }}>
           Define how Lumen shows up.
         </h1>
         <p style={{ fontSize: 16, color: '#6e6e73', lineHeight: 1.5, maxWidth: 560 }}>
@@ -73,9 +73,9 @@ export default function BrandScreen({ visible, tone, onToneChange, onRegenerate 
         </p>
 
         {/* The basics */}
-        <div style={{ ...cardStyle, marginTop: 44, padding: '30px 30px 32px' }}>
+        <div className="lm-card-pad" style={{ ...cardStyle, marginTop: 44, padding: '30px 30px 32px' }}>
           <div style={{ fontSize: 13, fontWeight: 600, color: '#1d1d1f', marginBottom: 22 }}>The basics</div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '22px 26px' }}>
+          <div className="lm-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '22px 26px' }}>
             <label style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <span style={labelTextStyle}>Brand name</span>
               <input defaultValue="Lumen" style={inputStyle} />
@@ -121,7 +121,7 @@ export default function BrandScreen({ visible, tone, onToneChange, onRegenerate 
         </div>
 
         {/* Brand profile */}
-        <div style={{ ...cardStyle, marginTop: 18, padding: 30 }}>
+        <div className="lm-card-pad" style={{ ...cardStyle, marginTop: 18, padding: 30 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 11, marginBottom: 6 }}>
             <div style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-.015em' }}>Brand profile</div>
             <span
@@ -164,7 +164,7 @@ export default function BrandScreen({ visible, tone, onToneChange, onRegenerate 
 
           <div style={{ height: 1, background: 'rgba(0,0,0,.06)', margin: '26px 0' }} />
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 30 }}>
+          <div className="lm-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 30 }}>
             <div>
               <div style={sectionLabel}>MESSAGING PILLARS</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -239,7 +239,7 @@ export default function BrandScreen({ visible, tone, onToneChange, onRegenerate 
         </div>
 
         {/* Content pillars distribution */}
-        <div style={{ ...cardStyle, marginTop: 18, padding: 30 }}>
+        <div className="lm-card-pad" style={{ ...cardStyle, marginTop: 18, padding: 30 }}>
           <div style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-.015em', marginBottom: 4 }}>Content pillars</div>
           <p style={{ fontSize: 13.5, color: '#6e6e73', marginBottom: 22 }}>Suggested balance for the next 30 days.</p>
           <div style={{ display: 'flex', height: 12, borderRadius: 7, overflow: 'hidden', marginBottom: 22 }}>
@@ -247,7 +247,7 @@ export default function BrandScreen({ visible, tone, onToneChange, onRegenerate 
               <div key={pl.name} style={{ width: pl.pctStr, background: pl.color }} />
             ))}
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '13px 30px' }}>
+          <div className="lm-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '13px 30px' }}>
             {pillars.map((pl) => (
               <div key={pl.name} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <span style={{ width: 9, height: 9, borderRadius: 3, background: pl.color, flex: 'none' }} />
@@ -259,7 +259,7 @@ export default function BrandScreen({ visible, tone, onToneChange, onRegenerate 
         </div>
 
         {/* Brand memory */}
-        <div style={{ ...cardStyle, marginTop: 18, padding: 30 }}>
+        <div className="lm-card-pad" style={{ ...cardStyle, marginTop: 18, padding: 30 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 11, marginBottom: 4 }}>
             <div style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-.015em' }}>Brand memory</div>
             <span

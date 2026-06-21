@@ -35,10 +35,10 @@ export default function Home() {
   }
 
   return (
-    <div style={{ display: 'flex', height: '100vh', width: '100%', overflow: 'hidden', background: '#f6f5f3' }}>
+    <div className="lm-app">
       <Sidebar screen={screen} onNavigate={setScreen} />
 
-      <main style={{ flex: 1, height: '100%', overflow: 'hidden', position: 'relative' }}>
+      <main className="lm-main">
         <BrandScreen
           visible={screen === 'brand'}
           tone={tone}

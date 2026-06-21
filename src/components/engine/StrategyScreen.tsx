@@ -27,6 +27,7 @@ export default function StrategyScreen({ visible, regen, onRegenerate }: Strateg
       }}
     >
       <header
+        className="lm-strategy-header"
         style={{
           flex: 'none',
           padding: '26px 36px 22px',
@@ -74,9 +75,10 @@ export default function StrategyScreen({ visible, regen, onRegenerate }: Strateg
         </button>
       </header>
 
-      <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
+      <div className="lm-strategy-body" style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
         {/* Strategy engine */}
         <div
+          className="lm-strategy-aside"
           style={{
             width: 380,
             flex: 'none',
@@ -168,8 +170,8 @@ export default function StrategyScreen({ visible, regen, onRegenerate }: Strateg
         </div>
 
         {/* Calendar */}
-        <div style={{ flex: 1, height: '100%', overflowY: 'auto', padding: '24px 28px 40px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 12 }}>
+        <div className="lm-strategy-calendar" style={{ flex: 1, height: '100%', overflowY: 'auto', padding: '24px 28px 40px' }}>
+          <div className="lm-calendar-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 12 }}>
             {calendarDays.map((day) => (
               <div
                 key={day.dow}

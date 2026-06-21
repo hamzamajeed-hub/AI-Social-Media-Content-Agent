@@ -68,20 +68,9 @@ interface SidebarProps {
 
 export default function Sidebar({ screen, onNavigate }: SidebarProps) {
   return (
-    <aside
-      style={{
-        width: 248,
-        flex: 'none',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        background: '#fbfaf8',
-        borderRight: '1px solid rgba(0,0,0,.07)',
-        padding: '22px 16px',
-      }}
-    >
+    <aside className="lm-sidebar">
       {/* Logo */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '6px 8px 22px' }}>
+      <div className="lm-sidebar-logo" style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '6px 8px 22px' }}>
         <div
           style={{
             width: 30,
@@ -102,23 +91,23 @@ export default function Sidebar({ screen, onNavigate }: SidebarProps) {
       </div>
 
       {/* Workspace nav */}
-      <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '.07em', color: '#a1a1a6', padding: '8px 10px 7px' }}>
+      <div className="lm-sidebar-section" style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '.07em', color: '#a1a1a6', padding: '8px 10px 7px' }}>
         WORKSPACE
       </div>
-      <nav style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+      <nav className="lm-sidebar-nav" style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
         {NAV_ITEMS.map((item) => (
           <button key={item.id} onClick={() => onNavigate(item.id)} style={navStyle(screen === item.id)}>
             {item.icon}
-            <span>{item.label}</span>
+            <span className="lm-nav-label">{item.label}</span>
           </button>
         ))}
       </nav>
 
       {/* Connected platforms */}
-      <div style={{ marginTop: 26, fontSize: 10.5, fontWeight: 600, letterSpacing: '.07em', color: '#a1a1a6', padding: '8px 10px 7px' }}>
+      <div className="lm-sidebar-section" style={{ marginTop: 26, fontSize: 10.5, fontWeight: 600, letterSpacing: '.07em', color: '#a1a1a6', padding: '8px 10px 7px' }}>
         CONNECTED
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+      <div className="lm-sidebar-connected" style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         {navPlatforms.map((p) => (
           <div key={p.label} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 10px' }}>
             <span
@@ -146,6 +135,7 @@ export default function Sidebar({ screen, onNavigate }: SidebarProps) {
 
       {/* User */}
       <div
+        className="lm-sidebar-user"
         style={{
           marginTop: 'auto',
           display: 'flex',
